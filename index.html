@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ひらがなどっちかな？</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app">
+        <div id="menu-screen" class="screen active">
+            <h1>🐶 ひらがな どっち？ 🐱</h1>
+            <button class="btn primary-btn" onclick="startGame()">ゲームスタート</button>
+            <button class="btn secondary-btn" onclick="showScreen('sticker-screen')">シールちょう 🌟</button>
+            <button class="btn settings-btn" onclick="showScreen('settings-screen')">せってい ⚙️</button>
+        </div>
+        <div id="quiz-screen" class="screen hidden">
+            <div class="character-area">🐶 がんばれ！ 🐱</div>
+            <div id="question-text"></div>
+            <div class="choices">
+                <button class="btn choice-btn" id="choice1" onclick="checkAnswer(1)"></button>
+                <button class="btn choice-btn" id="choice2" onclick="checkAnswer(2)"></button>
+            </div>
+            <button class="btn speak-btn" onclick="speakCurrentQuestion()">🔊 もういちどきく</button>
+        </div>
+        <div id="result-screen" class="screen hidden">
+            <h2 id="result-message"></h2>
+            <div id="result-score"></div>
+            <button class="btn primary-btn" onclick="showScreen('menu-screen')">メニューにもどる</button>
+        </div>
+        <div id="sticker-screen" class="screen hidden">
+            <h2>あつめたシール 🌟</h2>
+            <p>さいこうきろく: <span id="high-score">0</span> もん</p>
+            <div id="sticker-collection" class="sticker-grid"></div>
+            <button class="btn primary-btn" onclick="showScreen('menu-screen')">もどる</button>
+        </div>
+        <div id="settings-screen" class="screen hidden">
+            <h2>せってい ⚙️</h2>
+            <div class="setting-item">
+                <label>おと（音声）</label>
+                <input type="checkbox" id="sound-toggle" checked onchange="toggleSound()">
+            </div>
+            <button class="btn primary-btn" onclick="showScreen('menu-screen')">もどる</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }</script>
+</body>
+</html>

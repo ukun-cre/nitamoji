@@ -1,0 +1,18 @@
+
+body { margin: 0; background-color: #FFFACD; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+#app { width: 100%; max-width: 500px; text-align: center; }
+.screen { display: none; flex-direction: column; align-items: center; gap: 20px; }
+.screen.active { display: flex; animation: fadeIn 0.5s; }
+h1 { color: #FF6347; font-size: 2.5rem; text-shadow: 2px 2px #FFF; }
+.btn { padding: 15px; font-size: 1.5rem; font-weight: bold; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 0 #bbb; width: 80%; transition: 0.1s; }
+.btn:active { transform: translateY(5px); box-shadow: none; }
+.primary-btn { background-color: #FF69B4; color: white; }
+.secondary-btn { background-color: #32CD32; color: white; }
+.choice-btn { background-color: #1E90FF; color: white; font-size: 2rem; width: 45%; margin: 5px; }
+.choices { display: flex; justify-content: center; width: 100%; }
+#question-text { font-size: 1.8rem; background: white; padding: 20px; border-radius: 20px; border: 4px dashed #FF69B4; width: 85%; }
+.sticker-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.sticker { font-size: 2.5rem; background: white; border-radius: 50%; padding: 10px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.correct-anim { animation: pop 0.5s; background-color: #32CD32 !important; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
